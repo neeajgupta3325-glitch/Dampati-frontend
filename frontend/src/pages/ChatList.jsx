@@ -1,6 +1,8 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 import { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
+import { Client } from "@stomp/stompjs";
+import "../styles/ChatList.css";
 
 function ChatList() {
   const [chats, setChats] = useState([]);
@@ -36,81 +38,90 @@ function ChatList() {
 
   useEffect(() => {
     fetchChats();
-    const intervalId = setInterval(fetchChats, 2000);
 
-    return () => clearInterval(intervalId);
+    const token = localStorage.getItem("token");
+    if (!token) return;
+
+    const client = new Client({
+      brokerURL: "ws://localhost:8080/ws",
+      connectHeaders: {
+        Authorization: `Bearer ${token}`,
+      },
+      reconnectDelay: 3000,
+
+      onConnect: () => {
+        client.subscribe("/user/queue/messages", () => fetchChats());
+        client.subscribe("/user/queue/seen", () => fetchChats());
+        fetchChats();
+      },
+    });
+
+    client.activate();
+
+    return () => {
+      client.deactivate();
+    };
   }, [fetchChats]);
 
+  const formatTime = (time) => {
+    if (!time) return "";
+
+    const date = new Date(time);
+    const today = new Date();
+
+    if (date.toDateString() === today.toDateString()) {
+      return date.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    }
+
+    return date.toLocaleDateString([], {
+      day: "2-digit",
+      month: "short",
+    });
+  };
+
   return (
-    <div
-      style={{
-        maxWidth: "600px",
-        margin: "20px auto",
-        padding: "16px",
-        background: "#111111",
-        color: "#f5f5f5",
-        border: "1px solid #292929",
-        borderRadius: "12px",
-        minHeight: "60vh",
-      }}
-    >
-      {" "}
-      <h2>My Chats</h2>
-      <button onClick={() => navigate("/search-profile")}>+ New Chat</button>
-      {error && <p>{error}</p>}
-      {!error && chats.length === 0 && <p>No conversations yet.</p>}
+    <div className="chat-list">
+      <div className="chat-list-header">
+        <h2>My Chats</h2>
+
+        <button onClick={() => navigate("/search-profile")}>+ New Chat</button>
+      </div>
+
+      {error && <p className="chat-error">{error}</p>}
+
+      {!error && chats.length === 0 && (
+        <p className="chat-empty">No conversations yet.</p>
+      )}
+
       {chats.map((chat) => (
         <div
+          className="chat-item"
           key={chat.userId}
           onClick={() =>
-            navigate(`/messages?receiverId=${chat.userId}`, { replace: true })
+            navigate(`/messages?receiverId=${chat.userId}`, {
+              replace: true,
+            })
           }
-          style={{
-            padding: "15px",
-            borderBottom: "1px solid #303039",
-            cursor: "pointer",
-          }}
         >
-          <strong>{chat.name}</strong>
-          {chat.unreadCount > 0 && (
-            <span
-              style={{
-                marginLeft: "8px",
-                background: "#b9f6ca",
-                color: "#17231a",
-                borderRadius: "12px",
-                padding: "2px 8px",
-                fontSize: "12px",
-                fontWeight: "bold",
-              }}
-            >
-              {chat.unreadCount}
-            </span>
-          )}
-          <p
-            style={{
-              margin: "4px 0 0",
-              display: "flex",
-              justifyContent: "space-between",
-              gap: "8px",
-            }}
-          >
-            <span>{chat.lastMessage}</span>
-            <small style={{ opacity: 0.7, whiteSpace: "nowrap" }}>
-              {chat.lastMessageTime
-                ? new Date(chat.lastMessageTime).toDateString() ===
-                  new Date().toDateString()
-                  ? new Date(chat.lastMessageTime).toLocaleDateString([], {
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    })
-                  : new Date(chat.lastMessageTime).toLocaleDateString([], {
-                      day: "2-digit",
-                      month: "short",
-                    })
-                : ""}
-            </small>
-          </p>
+          <div className="chat-avatar">
+            {chat.name?.charAt(0)?.toUpperCase() || "U"}
+          </div>
+
+          <div className="chat-details">
+            <strong>{chat.name}</strong>
+            <p>{chat.lastMessage || "Start a conversation"}</p>
+          </div>
+
+          <div className="chat-meta">
+            <small>{formatTime(chat.lastMessageTime)}</small>
+
+            {chat.unreadCount > 0 && (
+              <span className="unread-badge">{chat.unreadCount}</span>
+            )}
+          </div>
         </div>
       ))}
     </div>

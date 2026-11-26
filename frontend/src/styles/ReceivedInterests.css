@@ -1,0 +1,493 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap");
+
+/* =====================================
+   RECEIVED INTERESTS
+   DAMPATI COMMON LAYOUT
+===================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+.received-page {
+  min-height: 100vh;
+  display: flex;
+  background: #080808;
+  color: #e8e0ce;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 14px;
+}
+
+/* =====================================
+   REMOVE OLD SIDEBAR
+===================================== */
+
+.received-sidebar {
+  display: none;
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.received-main {
+  width: calc(100% - 265px);
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: 265px;
+  padding: 45px 40px;
+}
+
+.received-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #292929;
+}
+
+.received-eyebrow {
+  color: #d4af37;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.received-header h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 36px;
+  font-weight: 500;
+  margin: 10px 0;
+}
+
+.received-header p,
+.received-section-heading p {
+  color: #999;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.back-dashboard {
+  text-decoration: none;
+  color: #d4af37;
+  border: 1px solid #80691f;
+  padding: 11px 18px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.25s;
+}
+
+.back-dashboard:hover {
+  background: #292315;
+}
+
+/* =====================================
+   STATISTICS
+===================================== */
+
+.received-stats {
+  display: flex;
+  gap: 20px;
+  margin: 30px 0 45px;
+}
+
+.received-stat-card {
+  width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  background: #151515;
+  border: 1px solid #292929;
+  padding: 20px;
+  border-radius: 9px;
+  transition: 0.25s;
+}
+
+.received-stat-card:hover {
+  border-color: #80691f;
+}
+
+.stat-icon {
+  font-size: 30px;
+  color: #d4af37;
+}
+
+.received-stat-card h2 {
+  margin: 0;
+  color: #d4af37;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.received-stat-card p {
+  margin: 5px 0 0;
+  color: #999;
+  font-size: 11px;
+}
+
+/* =====================================
+   RECEIVED CONTENT
+===================================== */
+
+.received-content {
+  max-width: 1100px;
+  width: 100%;
+}
+
+.received-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.received-section-heading h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.received-section-heading p {
+  margin-top: 8px;
+}
+
+.request-count {
+  color: #d4af37;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =====================================
+   RECEIVED LIST
+===================================== */
+
+.received-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.received-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 9px;
+  padding: 22px;
+  transition: 0.25s;
+}
+
+.received-card:hover {
+  border-color: #80691f;
+  transform: translateY(-2px);
+}
+
+.received-avatar {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  border-radius: 50%;
+  background: #292315;
+  border: 1px solid #80691f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d4af37;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 25px;
+}
+
+.received-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.received-details h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 21px;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+
+.received-date {
+  color: #888;
+  font-size: 11px;
+  margin: 0 0 10px;
+}
+
+.interest-status {
+  display: inline-block;
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #252525;
+}
+
+.interest-status.pending {
+  color: #e3bd52;
+}
+
+.interest-status.accepted {
+  color: #6fce91;
+}
+
+.interest-status.declined,
+.interest-status.rejected {
+  color: #e27b7b;
+}
+
+/* =====================================
+   ACTION BUTTONS
+===================================== */
+
+.received-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.received-actions button {
+  border-radius: 5px;
+  padding: 10px 17px;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.received-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.accept-btn {
+  background: #d4af37;
+  color: #111;
+  border: 1px solid #d4af37;
+}
+
+.accept-btn:hover:not(:disabled) {
+  background: #f0cf62;
+}
+
+.decline-btn {
+  background: transparent;
+  color: #bbb;
+  border: 1px solid #555;
+}
+
+.decline-btn:hover:not(:disabled) {
+  border-color: #d77b7b;
+  color: #e58b8b;
+}
+
+/* =====================================
+   EMPTY STATE
+===================================== */
+
+.received-empty {
+  text-align: center;
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 10px;
+  padding: 65px 20px;
+}
+
+.received-empty > span {
+  color: #d4af37;
+  font-size: 45px;
+}
+
+.received-empty h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.received-empty p {
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.received-empty a {
+  display: inline-block;
+  background: #d4af37;
+  color: #111;
+  text-decoration: none;
+  padding: 11px 20px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.received-empty a:hover {
+  background: #f0cf62;
+}
+
+/* =====================================
+   ERROR MESSAGE
+===================================== */
+
+.received-error {
+  color: #ef8585;
+  background: #291616;
+  border: 1px solid #633030;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+
+/* =====================================
+   LOADING
+===================================== */
+
+.loading-screen {
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 15px;
+  color: #d4af37;
+}
+
+.gold-loader {
+  width: 35px;
+  height: 35px;
+  border: 3px solid #39301a;
+  border-top-color: #d4af37;
+  border-radius: 50%;
+  animation: receivedSpin 0.8s linear infinite;
+}
+
+@keyframes receivedSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 900px) {
+  .received-main {
+    padding: 35px 25px;
+  }
+
+  .received-stats {
+    gap: 12px;
+  }
+
+  .received-stat-card {
+    width: 200px;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 750px) {
+  .received-main {
+    width: 100%;
+    margin-left: 0;
+    min-height: 100vh;
+    padding: 90px 18px 30px;
+  }
+
+  .received-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .received-header h1 {
+    font-size: 28px;
+  }
+
+  .received-stats {
+    flex-wrap: wrap;
+    margin: 25px 0 35px;
+  }
+
+  .received-stat-card {
+    flex: 1;
+    min-width: 130px;
+    width: auto;
+    padding: 16px;
+  }
+
+  .received-section-heading h2 {
+    font-size: 23px;
+  }
+
+  .received-card {
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+  .received-actions {
+    width: 100%;
+  }
+
+  .received-actions button {
+    flex: 1;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+  .received-main {
+    padding: 85px 14px 25px;
+  }
+
+  .received-header h1 {
+    font-size: 27px;
+  }
+
+  .received-header p {
+    font-size: 12px;
+  }
+
+  .received-stat-card {
+    min-width: 100%;
+  }
+
+  .received-section-heading {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .received-section-heading h2 {
+    font-size: 22px;
+  }
+
+  .received-card {
+    gap: 14px;
+  }
+
+  .received-details h3 {
+    font-size: 19px;
+  }
+
+  .received-actions button {
+    padding: 10px 8px;
+    font-size: 11px;
+  }
+
+  .received-empty {
+    padding: 45px 15px;
+  }
+}

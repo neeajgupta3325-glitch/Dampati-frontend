@@ -1,61 +1,126 @@
+
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
+import "../styles/ResetPassword.css";
 
 function ResetPassword() {
-  const [email, setEmail] = useState("");
-  const [NewPassword, setNewPassword] = useState("");
-
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const [email] = useState(location.state?.email || "");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
+
+    if (!email) {
+      setError("Please complete OTP verification first.");
+      return;
+    }
+
+    if (newPassword.length < 8) {
+      setError("Password must contain at least 8 characters.");
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
+
+    setLoading(true);
 
     try {
       const response = await fetch(
         "http://localhost:8080/api/users/reset-password",
         {
           method: "PUT",
-          headers: { "Content-Type": "application/json"
-           },
-            body: JSON.stringify({
-                email,
-                password: NewPassword 
-            })
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email,
+            password: newPassword,
+          }),
         }
-    );
+      );
 
-      alert(await response.text());
+      const data = await response.text();
+
       if (response.ok) {
-        setEmail("");
-        setNewPassword("");
+        alert(data);
         navigate("/login");
+      } else {
+        setError(data || "Password reset failed.");
       }
     } catch {
-      alert("Backend connection failed");
+      setError("Backend connection failed.");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div>
-      <h2>Reset Password</h2>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="email"
-          placeholder="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
+    <div className="reset-container">
+      <div className="reset-card">
+        <div className="reset-logo">D</div>
 
-        <input
-          type="password"
-          placeholder="New Password"
-          value={NewPassword}
-          onChange={(e) => setNewPassword(e.target.value)}
-          required
-        />
+        <span className="reset-eyebrow">ACCOUNT RECOVERY</span>
 
-        <button type="submit">Reset Password</button>
-      </form>
+        <h2>Create New Password</h2>
+
+        <p className="reset-description">
+          Your identity has been verified. Create a new
+          password to secure your Dampati account.
+        </p>
+
+        <div className="reset-email">
+          <span>Verified Email</span>
+          <p>{email || "Email not available"}</p>
+        </div>
+
+        <form className="reset-form" onSubmit={handleSubmit}>
+          <label>NEW PASSWORD</label>
+
+          <input
+            type="password"
+            placeholder="Enter new password"
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+            minLength={8}
+            required
+          />
+
+          <label>CONFIRM NEW PASSWORD</label>
+
+          <input
+            type="password"
+            placeholder="Confirm new password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            minLength={8}
+            required
+          />
+
+          {error && <div className="reset-error">{error}</div>}
+
+          <button type="submit" disabled={loading || !email}>
+            {loading ? "Updating Password..." : "Reset Password →"}
+          </button>
+        </form>
+
+        <Link to="/login" className="reset-back">
+          ← Back to Login
+        </Link>
+
+        <div className="reset-footer">
+          ✦ Your security is our priority.
+        </div>
+      </div>
     </div>
   );
 }

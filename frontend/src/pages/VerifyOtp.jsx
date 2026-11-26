@@ -1,13 +1,21 @@
+
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
+import "../styles/VerifyOtp.css";
 
 function VerifyOtp() {
-  const [email, setEmail] = useState("");
-  const [otp, setOtp] = useState("");
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const [email, setEmail] = useState(location.state?.email || "");
+  const [otp, setOtp] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
+    setLoading(true);
 
     try {
       const response = await fetch(
@@ -16,42 +24,74 @@ function VerifyOtp() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email, otp }),
-        },
+        }
       );
 
       const data = await response.text();
-      alert(data);
 
       if (response.ok) {
-        navigate("/reset-password");
-
+        alert(data);
+        navigate("/reset-password", { state: { email } });
+      } else {
+        setError(data || "Invalid or expired OTP.");
       }
     } catch {
-      alert("Backend connection failed");
+      setError("Backend connection failed.");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div>
-      <h2>Verify OTP</h2>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
+    <div className="verify-container">
+      <div className="verify-card">
+        <div className="verify-logo">D</div>
 
-        <input
-          type="text"
-          placeholder="Enter OTP"
-          value={otp}
-          onChange={(e) => setOtp(e.target.value)}
-          required
-        />
-        <button type="submit">Verify OTP</button>
-      </form>
+        <span className="verify-eyebrow">ACCOUNT SECURITY</span>
+
+        <h2>Verify Your OTP</h2>
+
+        <p className="verify-description">
+          Enter the verification code sent to your registered email
+          address to continue resetting your password.
+        </p>
+
+        <form onSubmit={handleSubmit} className="verify-form">
+          <label>Email Address</label>
+
+          <input
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+
+          <label>Verification Code</label>
+
+          <input
+            type="text"
+            placeholder="Enter OTP"
+            value={otp}
+            onChange={(e) => setOtp(e.target.value)}
+            required
+          />
+
+          {error && <div className="verify-error">{error}</div>}
+
+          <button type="submit" disabled={loading}>
+            {loading ? "Verifying..." : "Verify OTP →"}
+          </button>
+        </form>
+
+        <Link to="/forgot-password" className="verify-back">
+          ← Back to Forgot Password
+        </Link>
+
+        <div className="verify-footer">
+          ✦ Your security is our priority.
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,0 +1,810 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #080808;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.dampati-dashboard {
+  min-height: 100vh;
+  background: #080808;
+  color: #e8e0ce;
+}
+
+/* FIXED SIDEBAR */
+
+
+
+.dampati-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+ 
+.dampati-content::-webkit-scrollbar-thumb {
+  background: #55451e;
+  border-radius: 10px;
+}
+
+
+
+ 
+
+
+
+
+ 
+
+/* MAIN CONTENT */
+
+.dampati-content {
+  width: calc(100% - 265px);
+  height: 100vh;
+  margin-left: 265px;
+  padding: 110px 32px 45px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* FIXED TOP NAVBAR */
+
+.dampati-topbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 265px;
+  z-index: 999;
+  height: 85px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 32px;
+  background: #080808;
+  border-bottom: 1px solid #292824;
+}
+
+.dashboard-search {
+  flex: 1;
+  min-width: 100px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  border: 1px solid #302e28;
+  border-radius: 7px;
+  background: #151514;
+  color: #c8ae61;
+}
+
+.dashboard-search > span {
+  font-size: 24px;
+}
+
+.dashboard-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 13px;
+}
+
+.dashboard-search input::placeholder {
+  color: #827b6d;
+}
+
+.active-chats,
+.notification {
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid #302e28;
+  border-radius: 7px;
+  background: #171715;
+  color: #e0c35c;
+}
+
+.active-chats b {
+  margin-left: 5px;
+  padding: 3px 7px;
+  border-radius: 12px;
+  background: #d5b33d;
+  color: #17130a;
+}
+
+.notification {
+  font-size: 19px;
+}
+
+.top-profile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: #eee7d9;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #d7b83e;
+  border-radius: 9px;
+  background: #272115;
+  color: #e4c45a;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.top-profile div:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.top-profile strong {
+  font-size: 12px;
+}
+
+.top-profile span {
+  color: #8c826c;
+  font-size: 10px;
+}
+
+.top-profile > b {
+  padding: 7px;
+  background: #493a0b;
+  color: #e2c047;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+/* WELCOME BANNER */
+
+.premium-banner {
+  min-height: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 30px;
+  border: 1px solid #302719;
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at right, #29200e 0%, transparent 48%),
+    linear-gradient(110deg, #191710, #111110);
+}
+
+.banner-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.banner-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.banner-tags span {
+  padding: 7px 10px;
+  background: #4b3a08;
+  color: #e6c74c;
+  font-size: 11px;
+}
+
+.banner-tags small {
+  color: #9c927e;
+}
+
+.banner-tags strong {
+  color: #dfbb43;
+  font-size: 11px;
+}
+
+.banner-details h1 {
+  margin: 0 0 12px;
+  color: #f4eadb;
+  font: 500 clamp(27px, 3vw, 42px) "Playfair Display", Georgia, serif;
+}
+
+.banner-details > p {
+  max-width: 650px;
+  color: #b6ad9c;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.banner-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.banner-pills span {
+  padding: 9px 12px;
+  border-radius: 4px;
+  background: #24221c;
+  color: #d1c7b3;
+  font-size: 12px;
+}
+
+.banner-pills b {
+  margin-left: 6px;
+  color: #e2bd40;
+}
+
+.completion-box {
+  min-width: 300px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid #302719;
+  border-radius: 9px;
+  background: #191815;
+}
+
+.completion-circle {
+  width: 85px;
+  height: 85px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 7px solid #e0bc3e;
+  border-radius: 50%;
+  color: #f0d05d;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.completion-box h3 {
+  margin: 0 0 10px;
+  color: #eee5d4;
+  font-size: 15px;
+}
+
+.completion-box p {
+  color: #c7ad5c;
+  font-size: 11px;
+}
+
+.completion-box button {
+  width: 100%;
+  padding: 11px;
+  border: 0;
+  border-radius: 5px;
+  background: #e5c448;
+  color: #17130a;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 28px;
+}
+
+.stat-card {
+  min-width: 0;
+  min-height: 165px;
+  padding: 18px;
+  border: 1px solid #242424;
+  border-radius: 9px;
+  background: #141414;
+  transition: 0.2s;
+}
+
+.stat-card:hover,
+.match-card:hover {
+  transform: translateY(-3px);
+  border-color: #80672a;
+}
+
+.stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.stat-top > span {
+  color: #9c927e;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.stat-top > b {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: #24231f;
+  color: #e8c442;
+  font-size: 20px;
+}
+
+.stat-card h2 {
+  margin: 10px 0;
+  color: #f4eadb;
+  font: 400 42px "Playfair Display", Georgia, serif;
+}
+
+.stat-card p {
+  color: #c7ad5c;
+  font-size: 12px;
+}
+
+/* CURATED PROFILES */
+
+.curated-section {
+  margin-top: 40px;
+}
+
+.curated-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.curated-heading p {
+  color: #e4bd42;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.curated-heading p span {
+  color: #8e8678;
+  letter-spacing: 0;
+}
+
+.curated-heading h2 {
+  margin: 9px 0 0;
+  color: #f4eadb;
+  font: 400 clamp(24px, 3vw, 36px) "Playfair Display", Georgia, serif;
+}
+
+.profile-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 6px;
+  background: #151515;
+}
+
+.profile-filters button {
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #a59b89;
+  font-size: 12px;
+}
+
+.profile-filters button.filter-active {
+  background: #d7b53d;
+  color: #17130a;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.match-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #292720;
+  border-radius: 8px;
+  background: #141414;
+  transition: 0.2s;
+}
+
+.match-photo {
+  height: 260px;
+  position: relative;
+  overflow: hidden;
+  background: #222;
+}
+
+.match-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.verified-tag,
+.match-percent {
+  position: absolute;
+  padding: 7px 9px;
+  border: 1px solid #786020;
+  border-radius: 3px;
+  background: #181710e8;
+  color: #e5c34b;
+  font-size: 10px;
+}
+
+.verified-tag {
+  top: 12px;
+  left: 12px;
+}
+
+.match-percent {
+  bottom: 12px;
+  left: 12px;
+}
+
+.match-details {
+  padding: 17px;
+}
+
+.match-details h3 {
+  margin: 0 0 10px;
+  color: #f1e6d4;
+  font: 500 21px "Playfair Display", Georgia, serif;
+}
+
+.match-details p {
+  margin: 7px 0;
+  color: #a9a08f;
+  font-size: 12px;
+}
+
+.match-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.match-actions button {
+  flex: 1;
+  padding: 10px 5px;
+  border: 1px solid #8d722b;
+  border-radius: 4px;
+  background: transparent;
+  color: #e3c34d;
+  font-size: 12px;
+}
+
+.match-actions button:last-child {
+  background: #d7b53d;
+  color: #17130a;
+}
+
+/* TABLET */
+
+@media (max-width: 1150px) and (min-width: 751px) {
+
+
+.dampati-content {
+  width: calc(100% - 265px);
+  margin-left: 265px;
+  padding-left: 22px;
+  padding-right: 22px;
+}
+
+.dampati-topbar {
+  left: 265px;
+  padding-left: 22px;
+  padding-right: 22px;
+}
+
+  .premium-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .completion-box {
+    min-width: 0;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+  
+  .dampati-topbar {
+    left: 0;
+    right: 0;
+    height: auto;
+    min-height: 75px;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 12px 60px 12px 15px;
+  }
+
+  .dashboard-search {
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .active-chats {
+    order: 2;
+  }
+
+  .notification {
+    order: 3;
+  }
+
+  .top-profile {
+    order: 4;
+    margin-left: auto;
+  }
+
+  .top-profile > b {
+    display: none;
+  }
+
+  .dampati-content {
+    width: 100%;
+    height: 100vh;
+    margin-left: 0;
+    padding: 155px 16px 30px;
+  }
+
+  .premium-banner {
+    padding: 22px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .completion-box {
+    min-width: 0;
+  }
+
+  .curated-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 500px) {
+  .dampati-content {
+    padding: 155px 12px 25px;
+  }
+
+  .stats-grid,
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .completion-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .completion-circle {
+    width: 75px;
+    height: 75px;
+  }
+
+  .banner-details h1 {
+    font-size: 27px;
+  }
+
+  .profile-filters {
+    width: 100%;
+  }
+
+  .profile-filters button {
+    flex: 1;
+    padding: 9px 5px;
+    font-size: 10px;
+  }
+
+  .match-photo {
+    height: 300px;
+  }
+}
+
+/* =====================================================
+   DAMPATI FIXES — apni CSS file ke bilkul END me paste karo
+   ===================================================== */
+
+/* Global safety */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+p,
+h1,
+h2,
+h3 {
+  margin-top: 0;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #e5c448;
+  outline-offset: 2px;
+}
+
+/* Mobile browser address-bar fix (100vh -> 100dvh) */
+.dampati-dashboard,
+.dampati-content {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.dampati-content {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.dampati-content {
+  min-width: 0;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+}
+
+ 
+
+/* Topbar items ko todne se roko */
+.active-chats,
+.notification {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.top-profile {
+  flex-shrink: 0;
+}
+
+/* Hover effects sirf real hover devices par */
+@media (hover: none) {
+  .stat-card:hover,
+  .match-card:hover {
+    transform: none;
+    border-color: #242424;
+  }
+}
+
+/* Large screens: content ko zyada failne se roko */
+@media (min-width: 1600px) {
+  .dampati-content {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+
+  .dampati-topbar {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+/* Stats grid squeeze fix */
+@media (max-width: 1350px) and (min-width: 1151px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .completion-box {
+    min-width: 260px;
+  }
+}
+
+/* ================= MOBILE FIXES ================= */
+@media (max-width: 750px) {
+  /* BUG: overlay (1001) sidebar (1000) ke upar tha -> menu dhundhla + click nahi hota tha */
+
+  .dampati-topbar {
+    z-index: 999;
+    padding: 12px 64px 12px 15px;
+  }
+
+  .dashboard-search {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .premium-banner {
+    min-height: 0;
+  }
+
+  .completion-box {
+    width: 100%;
+  }
+
+  .banner-details > p {
+    font-size: 13px;
+  }
+
+  .profile-filters {
+    max-width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+  }
+
+  .profile-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .profile-filters button {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .profile-filters button {
+    flex: 0 0 auto;
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+
+  .stat-card {
+    min-height: 0;
+  }
+
+  .stat-card h2 {
+    font-size: 36px;
+  }
+
+  .match-photo {
+    height: 320px;
+  }
+
+  .top-profile div:nth-child(2) {
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

@@ -1,0 +1,432 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* SEARCH PAGE */
+.search-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #080808;
+  color: #f5f5f5;
+}
+
+/* MAIN CONTENT */
+.search-page .search-main {
+  width: calc(100% - 265px);
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: 265px;
+  padding: 0 28px 35px;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.search-page .search-main *,
+.search-page .search-main *::before,
+.search-page .search-main *::after {
+  box-sizing: border-box;
+}
+
+/* TOPBAR */
+.search-page .search-topbar {
+  height: 65px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #292929;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.search-page .topbar-user {
+  color: #d4af37;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* HEADING */
+.search-page .search-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 30px 0;
+}
+
+.search-page .gold-caption {
+  color: #d4af37;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.search-page .search-heading h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(25px, 3vw, 36px);
+  margin: 8px 0;
+}
+
+.search-page .search-heading p {
+  color: #999;
+  font-size: 13px;
+}
+
+.search-page .match-count {
+  padding: 15px 22px;
+  background: #151515;
+  border: 1px solid #39301b;
+  border-radius: 9px;
+  text-align: center;
+}
+
+.search-page .match-count strong,
+.search-page .match-count span {
+  display: block;
+}
+
+.search-page .match-count strong {
+  color: #d4af37;
+  font-size: 25px;
+}
+
+.search-page .match-count span {
+  color: #999;
+  font-size: 10px;
+}
+
+/* SEARCH LAYOUT */
+.search-page .search-layout {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.search-page .filter-panel {
+  background: #111;
+  border: 1px solid #292929;
+  border-radius: 10px;
+  padding: 19px;
+  position: sticky;
+  top: 15px;
+}
+
+.search-page .filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.search-page .filter-heading h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.search-page .filter-heading button {
+  background: transparent;
+  color: #d4af37;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.search-page .filter-panel label {
+  display: block;
+  color: #bbb;
+  font-size: 11px;
+  margin: 16px 0 7px;
+}
+
+.search-page .filter-panel input,
+.search-page .filter-panel select,
+.search-page .profiles-toolbar select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  background: #080808;
+  border: 1px solid #353535;
+  border-radius: 6px;
+  color: #eee;
+  outline: none;
+  font: 12px 'Plus Jakarta Sans', sans-serif;
+}
+
+.search-page .filter-panel input:focus,
+.search-page .filter-panel select:focus {
+  border-color: #d4af37;
+}
+
+.search-page .age-inputs {
+  display: flex;
+  gap: 8px;
+}
+
+.search-page .filter-apply {
+  width: 100%;
+  margin-top: 22px;
+  padding: 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #d4af37;
+  color: #080808;
+  font: 700 12px 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+}
+
+/* PROFILE TOOLBAR */
+.search-page .profiles-section {
+  min-width: 0;
+}
+
+.search-page .profiles-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.search-page .profiles-toolbar strong,
+.search-page .profiles-toolbar small {
+  display: block;
+}
+
+.search-page .profiles-toolbar strong {
+  font-size: 14px;
+}
+
+.search-page .profiles-toolbar small {
+  color: #888;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.search-page .profiles-toolbar select {
+  width: auto;
+}
+
+/* PROFILE GRID */
+.search-page .profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.search-page .search-profile-card {
+  min-width: 0;
+  overflow: hidden;
+  background: #141414;
+  border: 1px solid #302a1c;
+  border-radius: 10px;
+  transition: border-color 0.2s;
+}
+
+.search-page .search-profile-card:hover {
+  border-color: #8a7138;
+}
+
+.search-page .profile-photo {
+  position: relative;
+  height: 220px;
+  background: #202020;
+  overflow: hidden;
+}
+
+.search-page .profile-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.search-page .photo-placeholder {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #d4af37;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 65px;
+  background: linear-gradient(145deg, #282114, #111);
+}
+
+.search-page .profile-status {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: #080808dd;
+  color: #d4af37;
+  font-size: 9px;
+}
+
+.search-page .photo-shortlist {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #080808dd;
+  color: #d4af37;
+  border: 1px solid #5c4b24;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.search-page .profile-card-content {
+  padding: 15px;
+}
+
+.search-page .profile-card-content h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: #e9cf83;
+  font-size: 19px;
+  margin: 0 0 7px;
+}
+
+.search-page .profile-age-location {
+  color: #aaa;
+  font-size: 11px;
+  margin-bottom: 16px;
+}
+
+.search-page .profile-info {
+  border-top: 1px solid #292929;
+  padding-top: 10px;
+}
+
+.search-page .profile-info p {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #ddd;
+  font-size: 11px;
+  margin: 10px 0;
+}
+
+.search-page .profile-info span {
+  color: #888;
+}
+
+/* ACTIONS */
+.search-page .profile-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 17px;
+}
+
+.search-page .profile-card-actions button,
+.search-page .message-action {
+  padding: 10px 6px;
+  border-radius: 5px;
+  font: 700 10px 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+}
+
+.search-page .outline-action {
+  background: transparent;
+  color: #d4af37;
+  border: 1px solid #8a7138;
+}
+
+.search-page .gold-action {
+  background: #d4af37;
+  color: #080808;
+  border: 1px solid #d4af37;
+}
+
+.search-page .message-action {
+  width: 100%;
+  margin-top: 8px;
+  background: #222;
+  border: 1px solid #333;
+  color: #ddd;
+}
+
+.search-page .outline-action:hover,
+.search-page .message-action:hover {
+  background: #302817;
+}
+
+.search-page .gold-action:hover,
+.search-page .filter-apply:hover {
+  background: #e8c65a;
+}
+
+.search-page .load-more {
+  display: block;
+  margin: 28px auto 0;
+  padding: 13px 25px;
+  background: #d4af37;
+  color: #080808;
+  border: 0;
+  border-radius: 6px;
+  font: 700 12px 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+}
+
+.search-page .search-message {
+  padding: 35px;
+  text-align: center;
+  color: #aaa;
+}
+
+.search-page .search-message.error {
+  color: #e58a8a;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+  .search-page .search-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .search-page .profiles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 750px) {
+  .search-page .search-main {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 13px 25px;
+  }
+
+  .search-page .search-topbar {
+    padding-right: 55px;
+  }
+
+  .search-page .search-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .search-page .filter-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-page .profiles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-page .search-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .search-page .match-count {
+    width: 100%;
+  }
+
+  .search-page .profiles-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .search-page .profiles-toolbar select {
+    width: 100%;
+  }
+}
