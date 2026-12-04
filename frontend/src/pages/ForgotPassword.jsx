@@ -16,7 +16,7 @@ function ForgotPassword() {
 
     try {
       const response = await fetch(
-        "http://localhost:8080/api/users/forgot-password",
+        "https://dampati-backend.onrender.com/api/users/forgot-password",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -108,3 +108,4 @@ function ForgotPassword() {
 }
 
 export default ForgotPassword;
+

@@ -19,7 +19,7 @@ function VerifyOtp() {
 
     try {
       const response = await fetch(
-        "http://localhost:8080/api/users/verify-otp",
+        "https://dampati-backend.onrender.com/api/users/verify-otp",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -97,3 +97,4 @@ function VerifyOtp() {
 }
 
 export default VerifyOtp;
+

@@ -20,7 +20,7 @@ function Profile() {
       return;
     }
 
-    fetch(`http://localhost:8080/api/users/${userId}`, {
+    fetch(`https://dampati-backend.onrender.com/api/users/${userId}`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -214,3 +214,4 @@ function Profile() {
 }
 
 export default Profile;
+

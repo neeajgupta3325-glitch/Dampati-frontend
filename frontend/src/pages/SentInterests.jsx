@@ -21,7 +21,7 @@ function SentInterests() {
     }
 
     fetch(
-      `http://localhost:8080/api/interests/sent?senderId=${userId}`,
+      `https://dampati-backend.onrender.com/api/interests/sent?senderId=${userId}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -192,3 +192,4 @@ function SentInterests() {
 }
 
 export default SentInterests;
+

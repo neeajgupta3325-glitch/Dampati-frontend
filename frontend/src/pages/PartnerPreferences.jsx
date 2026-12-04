@@ -31,7 +31,7 @@ function PartnerPreferences() {
       return;
     }
 
-    fetch(`http://localhost:8080/api/preferences/user/${userId}`, {
+    fetch(`https://dampati-backend.onrender.com/api/preferences/user/${userId}`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -97,8 +97,8 @@ function PartnerPreferences() {
     };
 
     const url = preferenceId
-      ? `http://localhost:8080/api/preferences/${preferenceId}`
-      : `http://localhost:8080/api/preferences?userId=${userId}`;
+      ? `https://dampati-backend.onrender.com/api/preferences/${preferenceId}`
+      : `https://dampati-backend.onrender.com/api/preferences?userId=${userId}`;
 
     const method = preferenceId ? "PUT" : "POST";
 
@@ -346,3 +346,4 @@ function PartnerPreferences() {
 }
 
 export default PartnerPreferences;
+

@@ -130,3 +130,4 @@ function Sidebar({ collapsible = false, onCollapsedChange }) {
 }
 
 export default Sidebar;
+

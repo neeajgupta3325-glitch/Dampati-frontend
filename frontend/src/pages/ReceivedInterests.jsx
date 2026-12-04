@@ -20,7 +20,7 @@ function ReceivedInterests() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/interests/received?receiverId=${userId}`,
+        `https://dampati-backend.onrender.com/api/interests/received?receiverId=${userId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -56,7 +56,7 @@ function ReceivedInterests() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/interests/${interestId}/respond?receiverId=${userId}&status=${status}`,
+        `https://dampati-backend.onrender.com/api/interests/${interestId}/respond?receiverId=${userId}&status=${status}`,
         {
           method: "PUT",
           headers: {
@@ -247,3 +247,4 @@ function ReceivedInterests() {
 }
 
 export default ReceivedInterests;
+

@@ -12,7 +12,7 @@ function ProfileDetails() {
   useEffect(() => {
     const token = localStorage.getItem("token");
 
-    fetch(`http://localhost:8080/api/profiles`, {
+    fetch(`https://dampati-backend.onrender.com/api/profiles`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -81,3 +81,4 @@ function ProfileDetails() {
 }
 
 export default ProfileDetails;
+

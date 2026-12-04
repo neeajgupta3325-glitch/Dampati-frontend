@@ -21,7 +21,7 @@ function MyShortlist() {
       return;
     }
 
-    fetch(`http://localhost:8080/api/shortlist?userId=${userId}`, {
+    fetch(`https://dampati-backend.onrender.com/api/shortlist?userId=${userId}`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -40,7 +40,7 @@ function MyShortlist() {
   async function removeProfile(id) {
     try {
       const response = await fetch(
-        `http://localhost:8080/api/shortlist/${id}?userId=${userId}`,
+        `https://dampati-backend.onrender.com/api/shortlist/${id}?userId=${userId}`,
         {
           method: "DELETE",
           headers: {
@@ -203,3 +203,4 @@ function MyShortlist() {
 }
 
 export default MyShortlist;
+

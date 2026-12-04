@@ -33,7 +33,7 @@ function SearchProfile() {
 
     const fetchProfiles = async () => {
       try {
-        const response = await fetch("http://localhost:8080/api/profiles", {
+        const response = await fetch("https://dampati-backend.onrender.com/api/profiles", {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -153,7 +153,7 @@ function SearchProfile() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/shortlist?userId=${userId}&shortlistedUserId=${profileId}`,
+        `https://dampati-backend.onrender.com/api/shortlist?userId=${userId}&shortlistedUserId=${profileId}`,
         {
           method: "POST",
           headers: {
@@ -184,7 +184,7 @@ function SearchProfile() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/interests?senderId=${userId}&receiverId=${profileId}`,
+        `https://dampati-backend.onrender.com/api/interests?senderId=${userId}&receiverId=${profileId}`,
         {
           method: "POST",
           headers: {
@@ -453,3 +453,4 @@ function SearchProfile() {
 }
 
 export default SearchProfile;
+

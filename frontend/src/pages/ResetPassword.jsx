@@ -36,7 +36,7 @@ function ResetPassword() {
 
     try {
       const response = await fetch(
-        "http://localhost:8080/api/users/reset-password",
+        "https://dampati-backend.onrender.com/api/users/reset-password",
         {
           method: "PUT",
           headers: {
@@ -126,3 +126,4 @@ function ResetPassword() {
 }
 
 export default ResetPassword;
+

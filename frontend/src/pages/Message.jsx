@@ -8,7 +8,7 @@ import { Client } from "@stomp/stompjs";
 import Sidebar from "../components/Sidebar";
 import "../styles/Message.css";
 
-const API = "http://localhost:8080";
+const API = "https://dampati-backend.onrender.com";
 
 function Messages() {
   const [searchParams] = useSearchParams();
@@ -872,3 +872,4 @@ function Messages() {
 }
 
 export default Messages;
+

@@ -18,7 +18,7 @@ function ChatList() {
     }
 
     try {
-      const response = await fetch("http://localhost:8080/api/messages/chats", {
+      const response = await fetch("https://dampati-backend.onrender.com/api/messages/chats", {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -43,7 +43,7 @@ function ChatList() {
     if (!token) return;
 
     const client = new Client({
-      brokerURL: "ws://localhost:8080/ws",
+      brokerURL: "wss://dampati-backend.onrender.com/ws",
       connectHeaders: {
         Authorization: `Bearer ${token}`,
       },
@@ -129,3 +129,4 @@ function ChatList() {
 }
 
 export default ChatList;
+
